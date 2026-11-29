@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Evita que Google indexe esta versión de prueba en GitHub Pages. Eliminar al pasar a producción. -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Antares Group S.A. | Soluciones Integrales Alimentarias</title>
+  <!-- Favicon vectorial SVG (nítido en cualquier resolución) + respaldo PNG -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 780'%3E%3Cpath d='M 362,44 L 386,26 C 489,79 581,123 708,120 C 855,119 1031,62 1180,11 L 1190,29 C 1064,111 870,184 674,239 C 554,193 455,139 395,66 C 386,54 379,57 377,71 Z' fill='%23555555'/%3E%3Cpath d='M 362,44 L 386,26 C 378,96 392,155 411,217 C 434,285 440,343 431,394 C 350,475 222,594 66,726 C 56,734 58,738 71,732 L 29,763 L 20,772 L 11,755 C 139,613 262,467 318,350 C 354,266 366,156 362,44 Z' fill='%23797979'/%3E%3Cpath d='M 1180,11 L 1191,29 C 1075,165 969,292 900,431 C 850,532 835,635 840,741 L 816,755 L 800,731 C 771,667 758,586 765,476 L 770,389 C 858,284 1008,144 1135,53 C 1144,46 1138,43 1128,48 Z' fill='%23777777'/%3E%3Cpath d='M 11,755 C 175,663 354,586 526,544 C 658,587 749,647 807,718 C 815,729 823,730 829,718 L 840,741 L 816,755 C 697,688 605,659 503,660 C 361,658 187,717 20,772 Z' fill='%23bcbcbc'/%3E%3C/svg%3E">
+  <link rel="alternate icon" href="favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --burgundy: #943634;
+      --burgundy-dark: #742927;
+      --bg-white: #ffffff;
+      --bg-black: #000000;
+      --text-dark: #111111;
+      --text-light: #f3f4f6;
+      --muted-dark: #6b7280;
+      --muted-light: #9ca3af;
+      --border-dark: #e5e7eb;
+      --border-light: #262626;
+      --card-black: #0d1117;
+      --card-white: #f8fafc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text-dark);
+      background-color: var(--bg-white);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .font-baskerville {
+      font-family: 'Baskerville Old Face', 'Baskerville', 'Libre Baskerville', Georgia, serif;
+    }
+
+    /* NAVEGACIÓN FIJA MODERNA */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-dark);
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 32px;
+      gap: 12px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      min-width: 0;
+    }
+
+    .nav-logo-svg {
+      width: 42px;
+      height: 32px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .nav-title {
+      font-family: 'Baskerville Old Face', 'Baskerville', 'Libre Baskerville', Georgia, serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-dark);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--burgundy);
+    }
+
+    .lang-switch {
+      display: flex;
+      background: #f1f5f9;
+      border-radius: 6px;
+      padding: 2px;
+      border: 1px solid var(--border-dark);
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      border-radius: 4px;
+      color: var(--muted-dark);
+      transition: all 0.2s;
+    }
+
+    .lang-btn.active {
+      background: var(--burgundy);
+      color: #ffffff;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border-dark);
+      border-radius: 6px;
+      padding: 6px 8px;
+      cursor: pointer;
+      color: var(--text-dark);
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* CONTENEDOR PRINCIPAL / SECCIONES CON ALTERNANCIA ESTRICTA */
+    section {
+      padding: 90px 24px 70px;
+      min-height: 100vh;
+      scroll-margin-top: 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .section-white {
+      background-color: var(--bg-white);
+      color: var(--text-dark);
+    }
+
+    .section-black {
+      background-color: var(--bg-black);
+      color: var(--text-light);
+    }
+
+    .container {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* BLOQUE 1: CABECERA Y PROPUESTA DE VALOR (BLANCO) */
+    .top-banner {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      border-bottom: 2px solid var(--border-dark);
+      padding-bottom: 24px;
+      margin-bottom: 35px;
+      gap: 20px;
+    }
+
+    .top-banner-text {
+      text-align: right;
+      max-width: 600px;
+    }
+
+    .top-banner-text p {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #374151;
+      line-height: 1.4;
+    }
+
+    .top-banner-text strong {
+      color: var(--burgundy);
+      font-family: 'Baskerville Old Face', 'Baskerville', 'Libre Baskerville', Georgia, serif;
+      font-size: 1.25rem;
+    }
+
+    .panel-title {
+      background: #081b33;
+      color: #ffffff;
+      font-family: 'Baskerville Old Face', 'Baskerville', 'Libre Baskerville', Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      padding: 12px 20px;
+      border-radius: 8px 8px 0 0;
+      letter-spacing: 0.5px;
+      margin-bottom: 0;
+    }
+
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      align-items: stretch;
+    }
+
+    .card-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .content-box {
+      background: var(--card-white);
+      border: 1px solid var(--border-dark);
+      border-radius: 0 0 12px 12px;
+      padding: 24px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+    }
+
+    .card-col .content-box {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .value-subgrid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .value-col {
+      background: #ffffff;
+      border: 1px solid var(--border-dark);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .value-col-header {
+      background: var(--burgundy);
+      color: #ffffff;
+      font-family: 'Baskerville Old Face', 'Baskerville', 'Libre Baskerville', Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 8px 10px;
+    }
+
+    .value-col img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .value-col ul {
+      list-style: none;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .value-col li {
+      font-size: 0.85rem;
+      color: #374151;
+      position: relative;
+      padding-left: 14px;
+      line-height: 1.35;
+    }
+
+    .value-col li::before {
+      content: "▪";
+      color: var(--burgundy);
+      position: absolute;
+      left: 0;
+    }
+
+    /* AJUSTE PARA IMÁGENES TÉCNICAS SIN RECORTE */
+    .img-contain-white {
+      object-fit: contain !important;
+      background-color: #ffffff;
+      padding: 6px;
+    }
+
+    .img-contain-hmi {
+      object-fit: contain !important;
+      background-color: #8492a6;
+    }
+
+    /* SECCIÓN 2: INGENIERÍA Y DESARROLLO (NEGRO) */
+    .section-black .panel-title {
+      background: #1e293b;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .section-black .content-box {
+      background: var(--card-black);
+      border-color: var(--border-light);
+    }
+
+    .engineering-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .main-plant-img {
+      width: 100%;
+      height: 300px;
+      object-fit: contain;
+      background-color: #b7b7b7;
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+    }
+
+    .diagram-single-img {
+      width: 100%;
+      height: 300px;
+      object-fit: contain;
+      background-color: #ffffff;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+    }
+
+    .engineering-footer-bar {
+      margin-top: 16px;
+      background: #081b33;
+      color: #ffffff;
+      text-align: center;
+      padding: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border-radius: 6px;
+      letter-spacing: 0.3px;
+    }
+
+    /* SECCIÓN 3: EJECUCIÓN Y CONTROL (BLANCO) */
+    .exec-images-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .exec-img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--border-dark);
+    }
+
+    .exec-footer-bar {
+      background: #081b33;
+      color: #ffffff;
+      text-align: center;
+      padding: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: 6px;
+    }
+
+    /* SECCIÓN 4: ICONOS INFERIORES Y CONTACTO (NEGRO) */
+    .features-footer-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      margin-bottom: 50px;
+    }
+
+    .feature-item {
+      background: var(--card-black);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 20px 14px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .feature-icon {
+      width: 36px;
+      height: 36px;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .feature-text {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    .contact-box-dark {
+      background: var(--card-black);
+      border: 2px solid var(--burgundy);
+      border-radius: 16px;
+      padding: 40px;
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .contact-box-dark h3 {
+      font-family: 'Baskerville Old Face', 'Baskerville', 'Libre Baskerville', Georgia, serif;
+      font-size: 2.2rem;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .contact-box-dark p {
+      color: var(--muted-light);
+      font-size: 1rem;
+      margin-bottom: 20px;
+    }
+
+    .contact-address {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--text-light);
+      font-size: 0.98rem;
+      font-weight: 500;
+      margin-bottom: 24px;
+      padding: 10px 18px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+    }
+
+    .email-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: var(--burgundy);
+      color: #ffffff;
+      padding: 16px 36px;
+      border-radius: 10px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      text-decoration: none;
+      max-width: 100%;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .email-btn:hover {
+      background: var(--burgundy-dark);
+      transform: translateY(-2px);
+    }
+
+    /* FOOTER */
+    footer {
+      background: #000000;
+      color: var(--muted-light);
+      padding: 30px 24px;
+      border-top: 1px solid var(--border-light);
+      text-align: center;
+    }
+
+    .footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-brand-side {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-logo-svg {
+      width: 28px;
+      height: 22px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .footer-title {
+      font-family: 'Baskerville Old Face', 'Baskerville', 'Libre Baskerville', Georgia, serif;
+      font-size: 1.1rem;
+      color: #ffffff;
+    }
+
+    .footer-copy {
+      font-size: 0.82rem;
+      color: #737373;
+    }
+
+    /* RESPONSIVO PARA TABLETS Y MÓVILES */
+    @media (max-width: 1024px) {
+      .grid-2col, .engineering-layout, .value-subgrid {
+        grid-template-columns: 1fr;
+      }
+      .features-footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .top-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+      .top-banner-text {
+        text-align: left;
+      }
+      .nav-title {
+        font-size: 1.05rem;
+      }
+      header {
+        padding: 10px 16px;
+      }
+      .menu-toggle {
+        display: inline-flex;
+      }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.98);
+        border-bottom: 1px solid var(--border-dark);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 14px 20px;
+        gap: 14px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      }
+      .nav-links.open {
+        display: flex;
+      }
+      .nav-links a {
+        font-size: 0.95rem;
+        width: 100%;
+        display: block;
+      }
+      section {
+        padding: 78px 16px 50px;
+        min-height: auto;
+      }
+      .exec-images-row {
+        grid-template-columns: 1fr;
+      }
+      .exec-img {
+        height: 200px;
+      }
+      .main-plant-img, .diagram-single-img {
+        height: 240px;
+      }
+      .footer-inner {
+        flex-direction: column;
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav-logo-svg {
+        width: 34px;
+        height: 26px;
+      }
+      .nav-controls {
+        gap: 10px;
+      }
+      .panel-title {
+        font-size: 1.05rem;
+        padding: 10px 14px;
+      }
+      .content-box {
+        padding: 16px;
+      }
+      .top-banner-text p {
+        font-size: 1rem;
+      }
+      .top-banner-text strong {
+        font-size: 1.1rem;
+      }
+      .features-footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .contact-box-dark {
+        padding: 28px 18px;
+      }
+      .contact-box-dark h3 {
+        font-size: 1.65rem;
+      }
+      .contact-box-dark p {
+        font-size: 0.92rem;
+      }
+      .contact-address {
+        font-size: 0.88rem;
+        padding: 10px 12px;
+      }
+      .email-btn {
+        padding: 13px 18px;
+        font-size: 0.95rem;
+        gap: 8px;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVEGACIÓN SUPERIOR -->
+  <header>
+    <a href="#" class="nav-brand">
+      <svg class="nav-logo-svg" viewBox="0 0 1200 780" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M 362,44 L 386,26 C 489,79 581,123 708,120 C 855,119 1031,62 1180,11 L 1190,29 C 1064,111 870,184 674,239 C 554,193 455,139 395,66 C 386,54 379,57 377,71 Z" fill="#555555" stroke="#363636" stroke-width="1.4"/>
+        <path d="M 362,44 L 386,26 C 378,96 392,155 411,217 C 434,285 440,343 431,394 C 350,475 222,594 66,726 C 56,734 58,738 71,732 L 29,763 L 20,772 L 11,755 C 139,613 262,467 318,350 C 354,266 366,156 362,44 Z" fill="#797979" stroke="#363636" stroke-width="1.4"/>
+        <path d="M 1180,11 L 1191,29 C 1075,165 969,292 900,431 C 850,532 835,635 840,741 L 816,755 L 800,731 C 771,667 758,586 765,476 L 770,389 C 858,284 1008,144 1135,53 C 1144,46 1138,43 1128,48 Z" fill="#777777" stroke="#363636" stroke-width="1.4"/>
+        <path d="M 11,755 C 175,663 354,586 526,544 C 658,587 749,647 807,718 C 815,729 823,730 829,718 L 840,741 L 816,755 C 697,688 605,659 503,660 C 361,658 187,717 20,772 Z" fill="#bcbcbc" stroke="#363636" stroke-width="1.4"/>
+      </svg>
+      <span class="nav-title">Antares Group S.A.</span>
+    </a>
+    <div class="nav-controls">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#bloque1" id="nav-val" onclick="closeMenu()">Propuesta de Valor</a></li>
+        <li><a href="#bloque2" id="nav-eng" onclick="closeMenu()">Ingeniería</a></li>
+        <li><a href="#bloque3" id="nav-exec" onclick="closeMenu()">Ejecución</a></li>
+        <li><a href="#bloque4" id="nav-cont" onclick="closeMenu()">Contacto</a></li>
+      </ul>
+      <div class="lang-switch">
+        <button type="button" class="lang-btn active" onclick="setLang('es', this)">ES</button>
+        <button type="button" class="lang-btn" onclick="setLang('en', this)">EN</button>
+      </div>
+      <button type="button" class="menu-toggle" id="menu-toggle" onclick="toggleMenu()" aria-label="Menú de navegación" aria-expanded="false">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- BLOQUE 1: PRESENTACIÓN GENERAL Y PROPUESTA DE VALOR (BLANCO) -->
+  <section class="section-white" id="bloque1">
+    <div class="container">
+      <div class="top-banner">
+        <div class="top-banner-text">
+          <p><strong>Antares Group S.A.</strong> — <span id="banner-desc">Desde 2006: diseño, ingeniería y construcción de soluciones para plantas de alimentos.</span></p>
+        </div>
+      </div>
+
+      <!-- Propuesta de Valor -->
+      <div class="panel-title" id="t-propvalue">PROPUESTA DE VALOR</div>
+      <div class="content-box">
+        <div class="value-subgrid">
+          <!-- Columna 1 con Proyectos.jpg -->
+          <div class="value-col">
+            <div class="value-col-header" id="c1-title">Ingeniería</div>
+            <img src="Proyectos.jpg" alt="Proyectos y Planos de Ingeniería">
+            <ul>
+              <li id="c1-1">Estudios de proyecto</li>
+              <li id="c1-2">Propuesta técnica y económica</li>
+              <li id="c1-3">Planos y especificaciones técnicas</li>
+            </ul>
+          </div>
+          <!-- Columna 2 con tecnologias.jpg (renombrar archivo sin tilde antes de subir) -->
+          <div class="value-col">
+            <div class="value-col-header" id="c2-title">Tecnologías</div>
+            <img src="tecnologias.jpg" alt="Tecnologías y Maquinaria Industrial" class="img-contain-white">
+            <ul>
+              <li id="c2-1">Procesos</li>
+              <li id="c2-2">Equipos, refrigeración y calefacción industrial</li>
+              <li id="c2-3">Sistemas de control</li>
+            </ul>
+          </div>
+          <!-- Columna 3 con Asistencia.jpg -->
+          <div class="value-col">
+            <div class="value-col-header" id="c3-title">Asistencia</div>
+            <img src="Asistencia.jpg" alt="Asistencia y Montaje Electromecánico">
+            <ul>
+              <li id="c3-1">Montaje electromecánico</li>
+              <li id="c3-2">Mantenimiento</li>
+              <li id="c3-3">Logística y repuestos</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOQUE 2: INGENIERÍA Y DESARROLLO (NEGRO) -->
+  <section class="section-black" id="bloque2">
+    <div class="container">
+      <div class="panel-title" id="t-engdev">INGENIERÍA Y DESARROLLO</div>
+      <div class="content-box">
+        <div class="engineering-layout">
+          <img src="Bodega.jpg" alt="Diseño 3D de Bodega Industrial" class="main-plant-img">
+          <img src="Diagrama.png" alt="Diagrama Técnico de Proceso" class="diagram-single-img">
+        </div>
+        <div class="engineering-footer-bar" id="eng-bar">
+          Ingeniería de proceso  |  Cálculo de piping  |  Especificaciones técnicas  |  Modelado mecánico 3D
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOQUE 3: EJECUCIÓN Y CONTROL & SOLUCIÓN INTEGRAL (BLANCO) -->
+  <section class="section-white" id="bloque3">
+    <div class="container">
+      <div class="grid-2col">
+        <!-- Ejecución y Control -->
+        <div class="card-col">
+          <div class="panel-title" id="t-execctrl">EJECUCIÓN Y CONTROL</div>
+          <div class="content-box">
+            <div class="exec-images-row">
+              <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=400&q=80" alt="Soldadura" class="exec-img">
+              <img src="CIP.png" alt="Sistema CIP Automático HMI" class="exec-img img-contain-hmi">
+              <img src="Montaje.jpg" alt="Montaje de Tanques y Estructuras" class="exec-img">
+            </div>
+            <div class="exec-footer-bar" id="exec-bar">
+              Fabricación y montaje  |  Gestión y control paramétrico  |  Sistemas CIP automáticos  |  Piping y manifolds de distribución
+            </div>
+          </div>
+        </div>
+
+        <!-- Solución Integral para Productos de Alta Calidad -->
+        <div class="card-col">
+          <div class="panel-title" id="t-highquality">ORIENTADO A PRODUCTOS DE ALTA CALIDAD</div>
+          <div class="content-box">
+            <div class="exec-images-row">
+              <img src="Uva.png" alt="Uva" class="exec-img">
+              <img src="Aceite.jpg" alt="Aceite" class="exec-img">
+              <img src="Vino.png" alt="Vino" class="exec-img">
+            </div>
+            <div class="exec-footer-bar" id="exec-bar-quality">
+              Recepción  |  Procesamiento  |  Envasado
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOQUE 4: ICONOS INFERIORES Y CONTACTO OFICIAL (NEGRO) -->
+  <section class="section-black" id="bloque4">
+    <div class="container">
+      <div class="features-footer-grid">
+        <div class="feature-item">
+          <svg class="feature-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span class="feature-text" id="f1">Soluciones tecnológicas para la industria alimentaria</span>
+        </div>
+        <div class="feature-item">
+          <svg class="feature-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span class="feature-text" id="f2">Experiencia en diseño, ingeniería y construcción de plantas</span>
+        </div>
+        <div class="feature-item">
+          <svg class="feature-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span class="feature-text" id="f3">Colaboración con marcas especializadas</span>
+        </div>
+        <div class="feature-item">
+          <svg class="feature-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          <span class="feature-text" id="f4">Mejora continua</span>
+        </div>
+        <div class="feature-item">
+          <svg class="feature-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span class="feature-text" id="f5">Protección de las personas y el medio ambiente</span>
+        </div>
+      </div>
+
+      <div class="contact-box-dark">
+        <h3 id="cont-title">Contacto Oficial</h3>
+        <p id="cont-desc">Para consultas técnicas, propuestas comerciales y proyectos de ingeniería, contáctenos directamente:</p>
+        <div class="contact-address">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span id="cont-addr">Graham Bell 21, 3343716 Curicó - Chile</span>
+        </div>
+        <div>
+          <a href="mailto:info@antaresgroup.cl" class="email-btn">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            info@antaresgroup.cl
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand-side">
+        <svg class="footer-logo-svg" viewBox="0 0 1200 780" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M 362,44 L 386,26 C 489,79 581,123 708,120 C 855,119 1031,62 1180,11 L 1190,29 C 1064,111 870,184 674,239 C 554,193 455,139 395,66 C 386,54 379,57 377,71 Z" fill="#555555" stroke="#363636" stroke-width="1.4"/>
+          <path d="M 362,44 L 386,26 C 378,96 392,155 411,217 C 434,285 440,343 431,394 C 350,475 222,594 66,726 C 56,734 58,738 71,732 L 29,763 L 20,772 L 11,755 C 139,613 262,467 318,350 C 354,266 366,156 362,44 Z" fill="#797979" stroke="#363636" stroke-width="1.4"/>
+          <path d="M 1180,11 L 1191,29 C 1075,165 969,292 900,431 C 850,532 835,635 840,741 L 816,755 L 800,731 C 771,667 758,586 765,476 L 770,389 C 858,284 1008,144 1135,53 C 1144,46 1138,43 1128,48 Z" fill="#777777" stroke="#363636" stroke-width="1.4"/>
+          <path d="M 11,755 C 175,663 354,586 526,544 C 658,587 749,647 807,718 C 815,729 823,730 829,718 L 840,741 L 816,755 C 697,688 605,659 503,660 C 361,658 187,717 20,772 Z" fill="#bcbcbc" stroke="#363636" stroke-width="1.4"/>
+        </svg>
+        <span class="footer-title">Antares Group S.A.</span>
+      </div>
+      <p class="footer-copy" id="footer-copy">© 2006 - 2026 Antares Group S.A. Todos los derechos reservados. www.antaresgroup.cl</p>
+    </div>
+  </footer>
+
+  <script>
+    const TEXTOS = {
+      es: {
+        navVal: "Propuesta de Valor",
+        navEng: "Ingeniería",
+        navExec: "Ejecución",
+        navCont: "Contacto",
+        bannerDesc: "Desde 2006: diseño, ingeniería y construcción de soluciones para plantas de alimentos.",
+        tPropValue: "PROPUESTA DE VALOR",
+        c1Title: "Ingeniería",
+        c1_1: "Estudios de proyecto",
+        c1_2: "Propuesta técnica y económica",
+        c1_3: "Planos y especificaciones técnicas",
+        c2Title: "Tecnologías",
+        c2_1: "Procesos",
+        c2_2: "Equipos, refrigeración y calefacción industrial",
+        c2_3: "Sistemas de control",
+        c3Title: "Asistencia",
+        c3_1: "Montaje electromecánico",
+        c3_2: "Mantenimiento",
+        c3_3: "Logística y repuestos",
+        tEngDev: "INGENIERÍA Y DESARROLLO",
+        engBar: "Ingeniería de proceso  |  Cálculo de piping  |  Especificaciones técnicas  |  Modelado mecánico 3D",
+        tExecCtrl: "EJECUCIÓN Y CONTROL",
+        execBar: "Fabricación y montaje  |  Gestión y control paramétrico  |  Sistemas CIP automáticos  |  Piping y manifolds de distribución",
+        tHighQuality: "ORIENTADO A PRODUCTOS DE ALTA CALIDAD",
+        execBarQuality: "Recepción  |  Procesamiento  |  Envasado",
+        f1: "Soluciones tecnológicas para la industria alimentaria",
+        f2: "Experiencia en diseño, ingeniería y construcción de plantas",
+        f3: "Colaboración con marcas especializadas",
+        f4: "Mejora continua",
+        f5: "Protección de las personas y el medio ambiente",
+        contTitle: "Contacto Oficial",
+        contDesc: "Para consultas técnicas, propuestas comerciales y proyectos de ingeniería, contáctenos directamente:",
+        contAddr: "Graham Bell 21, 3343716 Curicó - Chile",
+        footerCopy: "© 2006 - 2026 Antares Group S.A. Todos los derechos reservados. www.antaresgroup.cl"
+      },
+      en: {
+        navVal: "Value Proposition",
+        navEng: "Engineering",
+        navExec: "Execution",
+        navCont: "Contact",
+        bannerDesc: "Since 2006: design, engineering, and construction of solutions for food plants.",
+        tPropValue: "VALUE PROPOSITION",
+        c1Title: "Engineering",
+        c1_1: "Project studies",
+        c1_2: "Technical and economic proposal",
+        c1_3: "Drawings and technical specifications",
+        c2Title: "Technologies",
+        c2_1: "Processes",
+        c2_2: "Industrial equipment, refrigeration and heating",
+        c2_3: "Control systems",
+        c3Title: "Assistance",
+        c3_1: "Electromechanical assembly",
+        c3_2: "Maintenance",
+        c3_3: "Logistics and spare parts",
+        tEngDev: "ENGINEERING & DEVELOPMENT",
+        engBar: "Process engineering  |  Piping calculation  |  Technical specifications  |  3D mechanical modeling",
+        tExecCtrl: "EXECUTION & CONTROL",
+        execBar: "Manufacturing & assembly  |  Parametric management & control  |  Automatic CIP systems  |  Distribution piping & manifolds",
+        tHighQuality: "ORIENTED TO HIGH QUALITY PRODUCTS",
+        execBarQuality: "Reception  |  Processing  |  Packaging",
+        f1: "Technological solutions for the food industry",
+        f2: "Experience in plant design, engineering, and construction",
+        f3: "Collaboration with specialized brands",
+        f4: "Continuous improvement",
+        f5: "Protection of people and the environment",
+        contTitle: "Official Contact",
+        contDesc: "For technical inquiries, commercial proposals, and engineering projects, contact us directly:",
+        contAddr: "Graham Bell 21, 3343716 Curicó - Chile",
+        footerCopy: "© 2006 - 2026 Antares Group S.A. All rights reserved. www.antaresgroup.cl"
+      }
+    };
+
+    function setLang(lang, btn) {
+      document.documentElement.lang = lang;
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const t = TEXTOS[lang];
+
+      document.getElementById("nav-val").textContent = t.navVal;
+      document.getElementById("nav-eng").textContent = t.navEng;
+      document.getElementById("nav-exec").textContent = t.navExec;
+      document.getElementById("nav-cont").textContent = t.navCont;
+      document.getElementById("banner-desc").textContent = t.bannerDesc;
+      document.getElementById("t-propvalue").textContent = t.tPropValue;
+      document.getElementById("c1-title").textContent = t.c1Title;
+      document.getElementById("c1-1").textContent = t.c1_1;
+      document.getElementById("c1-2").textContent = t.c1_2;
+      document.getElementById("c1-3").textContent = t.c1_3;
+      document.getElementById("c2-title").textContent = t.c2Title;
+      document.getElementById("c2-1").textContent = t.c2_1;
+      document.getElementById("c2-2").textContent = t.c2_2;
+      document.getElementById("c2-3").textContent = t.c2_3;
+      document.getElementById("c3-title").textContent = t.c3Title;
+      document.getElementById("c3-1").textContent = t.c3_1;
+      document.getElementById("c3-2").textContent = t.c3_2;
+      document.getElementById("c3-3").textContent = t.c3_3;
+      document.getElementById("t-engdev").textContent = t.tEngDev;
+      document.getElementById("eng-bar").innerHTML = t.engBar;
+      document.getElementById("t-execctrl").textContent = t.tExecCtrl;
+      document.getElementById("exec-bar").innerHTML = t.execBar;
+      document.getElementById("t-highquality").textContent = t.tHighQuality;
+      document.getElementById("exec-bar-quality").innerHTML = t.execBarQuality;
+      document.getElementById("f1").textContent = t.f1;
+      document.getElementById("f2").textContent = t.f2;
+      document.getElementById("f3").textContent = t.f3;
+      document.getElementById("f4").textContent = t.f4;
+      document.getElementById("f5").textContent = t.f5;
+      document.getElementById("cont-title").textContent = t.contTitle;
+      document.getElementById("cont-desc").textContent = t.contDesc;
+      document.getElementById("cont-addr").textContent = t.contAddr;
+      document.getElementById("footer-copy").textContent = t.footerCopy;
+    }
+
+    function toggleMenu() {
+      const navLinks = document.getElementById("nav-links");
+      const toggleBtn = document.getElementById("menu-toggle");
+      const isOpen = navLinks.classList.toggle("open");
+      toggleBtn.setAttribute("aria-expanded", String(isOpen));
+    }
+
+    function closeMenu() {
+      const navLinks = document.getElementById("nav-links");
+      const toggleBtn = document.getElementById("menu-toggle");
+      navLinks.classList.remove("open");
+      toggleBtn.setAttribute("aria-expanded", "false");
+    }
+  </script>
+</body>
+</html>
